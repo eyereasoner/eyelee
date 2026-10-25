@@ -7,5 +7,5 @@
 - `manifest.json`: the browser's law, grammar, scenario, and question index.
 
 The CLI loads `.pl` ruleworks from a given law directory. The browser loads
-only the laws named in this manifest. Both use the same vendored eyelang source.
+only the laws named in this manifest. Both use the same vendored eyeon source.
 See [the project README](../README.md) for writing and running a rulework.

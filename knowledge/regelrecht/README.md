@@ -7,7 +7,7 @@ They preserve the upstream EUPL-1.2 license; see `LICENSE.EUPL-1.2.txt`.
 Run `npm run import:regelrecht` from the project root to reproduce the conversion.
 The import preserves legal text, declarations, parameters, references, defaults,
 hooks, overrides, and operation semantics. It encodes expression dependencies
-as Prolog facts evaluated by `knowledge/runtime.pl` through eyelang. The original
+as Prolog facts evaluated by `knowledge/runtime.pl` through eyeon. The original
 YAML, grammar, scenarios, and golden inputs remain unchanged as test fixtures.
 
 Generated `.pl` is the runtime format. Native clauses can also be authored with

@@ -1,7 +1,7 @@
 {
   "name": "eyelee",
-  "version": "0.2.2",
-  "description": "Dutch-law knowledge in Prolog, evaluated with eyelang and Answer, Reason and Check.",
+  "version": "0.2.3",
+  "description": "Dutch-law knowledge in Prolog, evaluated with eyeon and Answer, Reason and Check.",
   "type": "module",
   "main": "./src/index.js",
   "bin": {
@@ -34,6 +34,6 @@
   },
   "homepage": "https://eyereasoner.github.io/eyelee",
   "dependencies": {
-    "eyelang": "latest"
+    "eyeon": "latest"
   }
 }

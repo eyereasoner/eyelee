@@ -14,10 +14,10 @@ export async function preparePages(destination, basePath = '/eyelee') {
   for (const file of ['src', 'knowledge', 'examples', 'conformance', 'README.md', 'SEMANTICS.md', 'LICENSE.md']) {
     await cp(resolve(root, file), resolve(destination, file), { recursive: true });
   }
-  const eyelangSource = createRequire(import.meta.url).resolve('eyelang/src/language.js');
-  await mkdir(resolve(destination, 'assets/eyelang'), { recursive: true });
-  await cp(eyelangSource, resolve(destination, 'assets/eyelang/language.js'));
-  await cp(resolve(dirname(eyelangSource), '../LICENSE.md'), resolve(destination, 'assets/eyelang/LICENSE.md'));
+  const eyeonSource = createRequire(import.meta.url).resolve('eyeon/src/language.js');
+  await mkdir(resolve(destination, 'assets/eyeon'), { recursive: true });
+  await cp(eyeonSource, resolve(destination, 'assets/eyeon/language.js'));
+  await cp(resolve(dirname(eyeonSource), '../LICENSE.md'), resolve(destination, 'assets/eyeon/LICENSE.md'));
   const write = (file, text) => writeFile(resolve(destination, file), text);
   await mkdir(resolve(destination, 'playground'), { recursive: true });
   await mkdir(resolve(destination, 'SEMANTICS'), { recursive: true });

@@ -73,13 +73,13 @@
       <a href="SEMANTICS.md">Semantics</a>
     </nav>
     <header>
-      <h1>eye<span>lee</span><small>playground <span id="version">v0.2.2</span></small></h1>
+      <h1>eye<span>lee</span><small>playground <span id="version">v0.2.3</span></small></h1>
       <div class="row" role="group" aria-label="Mode">
         <button id="mode-evaluate" aria-pressed="true">Evaluate a law</button>
         <button id="mode-scenario" aria-pressed="false">Run a scenario</button>
       </div>
     </header>
-    <p class="arc">Dutch-law knowledge in Prolog, evaluated with eyelang. Every answer comes with its
+    <p class="arc">Dutch-law knowledge in Prolog, evaluated with eyeon. Every answer comes with its
       <strong>Reason</strong> (which article of which version decided it, and where each input came from) and the
       <strong>Checks</strong> that held on the way. Everything runs in this browser.</p>
     <div id="serve-hint" hidden>The corpus could not be loaded. Run <code>node src/playground-server.js</code> and open
@@ -144,7 +144,7 @@
     </footer>
   </main>
   <script type="importmap">
-    { "imports": { "eyelang/src/language.js": "./assets/eyelang/language.js" } }
+    { "imports": { "eyeon/src/language.js": "./assets/eyeon/language.js" } }
   </script>
   <script type="module" src="src/playground.js"></script>
 </body>

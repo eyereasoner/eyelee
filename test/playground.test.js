@@ -8,10 +8,10 @@ import { join } from 'node:path';
 import { createPlaygroundServer } from '../src/playground-server.js';
 import { preparePages } from '../scripts/prepare-pages.js';
 
-const eyelangSource=createRequire(import.meta.url).resolve('eyelang/src/language.js');
+const eyeonSource=createRequire(import.meta.url).resolve('eyeon/src/language.js');
 const reasonerAsset=html=>{
   const map=JSON.parse(/<script type="importmap">([\s\S]*?)<\/script>/.exec(html)[1]);
-  return map.imports['eyelang/src/language.js'];
+  return map.imports['eyeon/src/language.js'];
 };
 
 test('the playground serves Prolog knowledge, its grammar, and the pinned reasoner',async t=>{
@@ -28,12 +28,12 @@ test('the playground serves Prolog knowledge, its grammar, and the pinned reason
   assert.ok(manifest.laws.length===39);
   assert.ok(manifest.laws.every(path=>path.endsWith('.pl')));
   assert.ok(manifest.grammar.endsWith('.pl'));
-  for(const path of [manifest.grammar,...manifest.laws,'src/reasoner.js','src/runtime-program.js','assets/eyelang/language.js']){
+  for(const path of [manifest.grammar,...manifest.laws,'src/reasoner.js','src/runtime-program.js','assets/eyeon/language.js']){
     const response=await get('/'+path);assert.equal(response.status,200,path);assert.ok(response.body.length,path);
   }
   const asset=reasonerAsset((await get('/playground.html')).body);
-  assert.equal((await get('/'+asset.replace(/^\.\//,''))).body,await readFile(eyelangSource,'utf8'));
-  assert.equal((await get('/node_modules/eyelang/package.json')).status,404);
+  assert.equal((await get('/'+asset.replace(/^\.\//,''))).body,await readFile(eyeonSource,'utf8'));
+  assert.equal((await get('/node_modules/eyeon/package.json')).status,404);
   assert.equal((await get('/knowledge/examples/illustrative-benefit.pl')).type,'text/plain; charset=utf-8');
   assert.equal((await get('/conformance/regelrecht/bdd/grammar.yaml')).status,404);
   assert.equal((await get('/knowledge/../package.json')).status,404);
@@ -55,8 +55,8 @@ test('Pages stages all Prolog dependencies under /eyelee/, /playground/, and /SE
     }
     for(const href of ['./','playground/','SEMANTICS/'])assert.ok(html.includes(`href="${href}"`));
   }
-  assert.equal(await readFile(join(destination,'assets/eyelang/language.js'),'utf8'),await readFile(eyelangSource,'utf8'));
-  assert.ok((await readFile(join(destination,'assets/eyelang/LICENSE.md'),'utf8')).includes('MIT License'));
+  assert.equal(await readFile(join(destination,'assets/eyeon/language.js'),'utf8'),await readFile(eyeonSource,'utf8'));
+  assert.ok((await readFile(join(destination,'assets/eyeon/LICENSE.md'),'utf8')).includes('MIT License'));
   assert.ok((await readFile(join(destination,'SEMANTICS/index.md'),'utf8')).includes('Prolog knowledge and reasoner boundary'));
   assert.ok((await readFile(join(destination,'index.md'),'utf8')).includes('**Prolog `.pl` files**'));
 });

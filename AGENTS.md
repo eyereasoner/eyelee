@@ -1,6 +1,6 @@
 # Working on eyelee
 
-eyelee evaluates Dutch-law knowledge in Prolog `.pl` files with the eyelang
+eyelee evaluates Dutch-law knowledge in Prolog `.pl` files with the eyeon
 reasoner and a dependency-free JavaScript legal coordinator. It answers questions with ARC: Answer,
 Reason and Check. Describe what it implements and where it stops, and keep
 behaviour that has been demonstrated apart from design goals. Keep explanations
@@ -23,10 +23,10 @@ assert (`declares as never absent`, `operand is null`, `not declared nullable`,
 - `src/engine.js`: laws and versions, article execution (parameters, inputs,
   data sources, open terms, actions, overrides, hooks), the derivation trace
   and the Check facts.
-- `knowledge/runtime.pl`: expression control flow executed by eyelang.
+- `knowledge/runtime.pl`: expression control flow executed by eyeon.
 - `knowledge/regelrecht/`: reproducibly imported Prolog law versions and grammar.
 - `knowledge/examples/`: native Prolog ruleworks.
-- `package.json`, `package-lock.json`: pinned eyelang npm dependency and package integrity.
+- `package.json`, `package-lock.json`: pinned eyeon npm dependency and package integrity.
 - `src/reasoner.js`: scoped requests, grounded domain replies, and proof evidence.
 - `src/prolog-compiler.js`, `src/prolog-values.js`: Prolog metadata and values.
 - `src/operations.js`: grounded domain operations and the rules for absent (`null`) and
@@ -58,7 +58,7 @@ assert (`declares as never absent`, `operand is null`, `not declared nullable`,
 ## Commands
 
 Node.js 18 or later is required. The project uses ES modules and depends on the
-eyelang npm package. Install dependencies with `npm ci`; there is no build step.
+eyeon npm package. Install dependencies with `npm ci`; there is no build step.
 
 ```sh
 npm ci
@@ -89,7 +89,7 @@ ignored.
   where a value crosses into an article, and name where the value came from.
 - Express new declarative logic with ordinary Prolog clauses and `.pl` files.
   Do not add YAML interpretation to runtime law loading or a JavaScript fallback
-  for IF/AND/OR/FOREACH. The pinned eyelang source stays unmodified.
+  for IF/AND/OR/FOREACH. The pinned eyeon source stays unmodified.
 - Numbers are `Dec`. Never round implicitly and never route amounts through
   binary floats; convert to a JavaScript number only for output.
 - Dates are canonical `YYYY-MM-DD` text. Month and year arithmetic clamps to

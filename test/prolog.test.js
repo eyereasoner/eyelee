@@ -37,7 +37,7 @@ test('ordinary Prolog clauses derive native law outputs and leave concrete proof
   assert.ok(proofs.every(proof=>proof.proof.some(step=>step.rule)));
   assert.ok(proofs[0].proof.some(step=>step.rule?.startsWith('eligibility(')));
   assert.match(renderArc(result),/checked 18765432 < 20000000/);
-  assert.ok(result.checks.some(check=>check.includes('derived by eyelang')));
+  assert.ok(result.checks.some(check=>check.includes('derived by eyeon')));
 });
 
 test('editing a native Prolog clause changes the answer without a JavaScript rule change', () => {
@@ -125,13 +125,13 @@ test('all imported laws reproduce the unchanged upstream contract as .pl source'
   assert.equal(count,38);
 });
 
-test('the embedded runtime matches Prolog source and eyelang is installed at the locked version',()=>{
+test('the embedded runtime matches Prolog source and eyeon is installed at the locked version',()=>{
   assert.equal(runtimeSource,read('knowledge/runtime.pl'));
   const pkg=JSON.parse(read('package.json'));
   const lock=JSON.parse(read('package-lock.json'));
-  const installed=JSON.parse(readFileSync(createRequire(import.meta.url).resolve('eyelang/package.json'),'utf8'));
-  assert.equal(pkg.dependencies.eyelang,'latest');
-  assert.equal(lock.packages[''].dependencies.eyelang,pkg.dependencies.eyelang);
-  assert.equal(lock.packages['node_modules/eyelang'].version,installed.version);
-  assert.match(lock.packages['node_modules/eyelang'].integrity,/^sha512-/);
+  const installed=JSON.parse(readFileSync(createRequire(import.meta.url).resolve('eyeon/package.json'),'utf8'));
+  assert.equal(pkg.dependencies.eyeon,'latest');
+  assert.equal(lock.packages[''].dependencies.eyeon,pkg.dependencies.eyeon);
+  assert.equal(lock.packages['node_modules/eyeon'].version,installed.version);
+  assert.match(lock.packages['node_modules/eyeon'].integrity,/^sha512-/);
 });

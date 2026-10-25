@@ -377,7 +377,7 @@ class Run {
     if (f.params.size) out.push(`parameters match their declarations in ${f.params.size} article(s)`);
     if (f.boundaries) out.push(`${f.boundaries} value(s) crossed into an article and respected its nullable declarations`);
     const expressions = [...this.cache.values()].reduce((count, result) => count + result.node.derivations.length, 0);
-    if (expressions) out.push(`${expressions} expression result(s) derived by eyelang, each with supporting rule evidence`);
+    if (expressions) out.push(`${expressions} expression result(s) derived by eyeon, each with supporting rule evidence`);
     if (f.outputs.size) out.push(`every output declared never absent has a value, in ${f.outputs.size} article(s)`);
     for (const u of f.untranslatables) out.push(u);
     return out;

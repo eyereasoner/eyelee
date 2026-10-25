@@ -1,5 +1,5 @@
 % An illustrative allowance, not a statement of any current entitlement.
-% Amounts are exact eurocents. The clauses below run directly in eyelang.
+% Amounts are exact eurocents. The clauses below run directly in eyeon.
 law(illustrative_benefit).
 law_property("valid_from", "2025-01-01").
 article("1", "An illustrative allowance covers the shortfall below 200000 eurocents.").

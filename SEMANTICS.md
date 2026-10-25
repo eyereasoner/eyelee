@@ -1,6 +1,6 @@
 # eyelee semantics
 
-eyelee executes Prolog knowledge with eyelang and applies the regelrecht
+eyelee executes Prolog knowledge with eyeon and applies the regelrecht
 public contract for legal execution. The unchanged upstream scenarios and golden
 cases remain the behavioral reference. Choices left open by that contract are
 marked **Choice** below. A rulework is an interpretation of the law, not the law;
@@ -9,11 +9,11 @@ execution and conformance results do not establish legal validity.
 ## Prolog knowledge and reasoner boundary
 
 Runtime laws and the scenario grammar use `.pl`, with the Prolog syntax supported
-by the eyelang npm dependency, currently locked at v5.0.0. `package.json` selects
+by the eyeon npm dependency, currently locked at v0.0.8. `package.json` selects
 the npm `latest` tag; `package-lock.json` records the resolved version, registry
-source and integrity. `npm update eyelang` refreshes that lock to the latest
+source and integrity. `npm update eyeon` refreshes that lock to the latest
 release; `npm ci` installs the recorded version. CLI modules import
-`eyelang/src/language.js`; the browser import map resolves that same module to
+`eyeon/src/language.js`; the browser import map resolves that same module to
 an unchanged local copy from the installed package. Website staging includes
 the source and its MIT license. The reasoner runs in both CLI and browser.
 
@@ -22,13 +22,13 @@ calendar operations, and structural values. `knowledge/runtime.pl` controls
 expression dependencies, first-matching IF branches, short-circuiting Kleene
 AND/OR, collection filters, and which bodies run. The host supplies only the
 grounded requests derived by these clauses; it does not execute an alternative
-JavaScript expression interpreter. eyelang then derives the expression answer.
+JavaScript expression interpreter. eyeon then derives the expression answer.
 Native Prolog predicates can perform arithmetic and comparisons directly.
 
 Law-version selection, article parameters and inputs, cross-law execution, open
 terms, hooks, overrides, nullability enforcement, and note anchoring remain in
 the legal coordinator. This boundary preserves those behaviors while sharing
-one logical inference implementation with eyelang.
+one logical inference implementation with eyeon.
 
 The runtime metadata predicates are:
 

@@ -5,7 +5,7 @@
 [Semantics](SEMANTICS.md)
 
 eyelee evaluates Dutch-law knowledge written in **Prolog `.pl` files** using the
-[eyelang](https://www.npmjs.com/package/eyelang) npm package as its reasoner. It returns Answer,
+[eyeon](https://www.npmjs.com/package/eyeon) npm package as its reasoner. It returns Answer,
 Reason and Check, preserving exact decimal amounts, unknown and absent values,
 law versions, references, hooks, and overrides.
 
@@ -16,7 +16,7 @@ these examples do not establish legal validity.
 
 ## Run a question
 
-The eyelang dependency follows npm's `latest` tag. Run `npm update eyelang` to
+The eyeon dependency follows npm's `latest` tag. Run `npm update eyeon` to
 fetch its latest release and update the lockfile. `npm ci` installs the version
 already recorded in that lockfile.
 
@@ -38,7 +38,7 @@ bezwaartermijn_weken = 4  (override)
 
 The Reason shows the deciding article, Awb hooks, and the Vreemdelingenwet's
 exception to the ordinary objection period. The Check reports selected versions,
-resolved inputs, nullability checks, and expression results with eyelang evidence.
+resolved inputs, nullability checks, and expression results with eyeon evidence.
 
 For a complete question with parameters and registers:
 
@@ -90,7 +90,7 @@ node eyelee.js knowledge/examples --query examples/prolog-benefit.json
 
 It derives `eligible = true` and `amount = 12345.68`. Changing its Prolog threshold
 changes those answers. See [SEMANTICS.md](SEMANTICS.md) for metadata predicates,
-the value model, and the supported eyelang subset.
+the value model, and the supported eyeon subset.
 
 ## Examples
 
@@ -143,9 +143,9 @@ Run `node src/playground-server.js` and open
 http://127.0.0.1:8000/playground.html. Choose a question or law and press
 **Evaluate** (Ctrl/⌘ + Enter). **Run a scenario** runs any selected `.feature`
 file, including edited text. The browser loads the same `.pl` knowledge and
-executes the same installed eyelang reasoner as the CLI. An import map resolves
+executes the same installed eyeon reasoner as the CLI. An import map resolves
 the npm module to a local asset served from the installed package. Website
-staging copies that same source and its MIT license into `assets/eyelang/`.
+staging copies that same source and its MIT license into `assets/eyeon/`.
 
 ## Library
 
@@ -168,7 +168,7 @@ does not interpret YAML text.
 
 ## Execution and limits
 
-- eyelang derives expression dependencies, selected branches, Kleene boolean
+- eyeon derives expression dependencies, selected branches, Kleene boolean
   results, collection execution, and native Prolog rule answers.
 - eyelee selects law versions, resolves registers and cross-law references,
   enforces nullability, and applies open terms, territorial scope, hooks, and
@@ -181,7 +181,7 @@ does not interpret YAML text.
   behavior. Notes retain exact and fuzzy legal-text anchoring.
 - The engine does not implement unit checking, stage-by-stage Awb procedures,
   or execution receipts. Native rules must produce one ground result per output.
-  eyelang is a finite-value, tabled Prolog subset, not a complete Prolog system;
+  eyeon is a finite-value, tabled Prolog subset, not a complete Prolog system;
   arbitrary native rules can fail to terminate.
 
 ## Layout
@@ -195,14 +195,14 @@ does not interpret YAML text.
 | `src/prolog-compiler.js` · `src/prolog-values.js` | Rulework import, metadata, and value encoding |
 | `src/engine.js` | Legal versions, articles, inputs, open terms, hooks, and overrides |
 | `src/operations.js` · `src/decimal.js` · `src/values.js` | Grounded domain primitives, exact amounts, and dates |
-| `package.json` · `package-lock.json` | eyelang runtime dependency, pinned version, and package integrity |
+| `package.json` · `package-lock.json` | eyeon runtime dependency, pinned version, and package integrity |
 | `conformance/regelrecht/` | Unchanged upstream corpus, grammar, scenarios, and golden cases |
 | `scripts/import-regelrecht.js` | Reproducible conversion from upstream fixtures |
 | `test/` | Conformance, native-rule, compiler, browser-asset, and website-path tests |
 
 ## License
 
-MIT for eyelee and the eyelang npm dependency; see their license files.
+MIT for eyelee and the eyeon npm dependency; see their license files.
 The upstream material in `conformance/regelrecht/` and its converted derivatives
 in `knowledge/regelrecht/` retain EUPL-1.2. Their provenance is recorded in each
 knowledge directory's documentation.

@@ -1,6 +1,6 @@
-// Executes Prolog expression dependencies with the pinned eyelang reasoner.
+// Executes Prolog expression dependencies with the pinned eyeon reasoner.
 // Host replies are scoped register lookups and grounded exact-domain primitives.
-import { parse, infer, say } from 'eyelang/src/language.js';
+import { parse, infer, say } from 'eyeon/src/language.js';
 import { runtimeSource } from './runtime-program.js';
 import { Expression, toTerm, fromTerm, text, integer, predicate, compound } from './prolog-values.js';
 import { compileExpression } from './prolog-compiler.js';
@@ -106,6 +106,11 @@ export function evaluateExpression(source, scope) {
   throw new LawError('MaxDepthExceeded', 'Maximum Prolog evaluation rounds exceeded: 1000');
 }
 
+// eyeon rules carry no source text; render the clause from its structure.
+function ruleText(rule) {
+  return rule.text ?? `${say(rule.conclusion)}${rule.premises.length ? ` :- ${rule.premises.map(say).join(', ')}` : ''}.`;
+}
+
 function proofOf(root, provenance) {
   const seen = new Set();
   const result = [];
@@ -116,7 +121,7 @@ function proofOf(root, provenance) {
     if (seen.has(key)) continue;
     seen.add(key);
     const domain = provenance.get(key);
-    result.push({ goal: say(record.goal), rule: record.rule?.text || null,
+    result.push({ goal: say(record.goal), rule: record.rule ? ruleText(record.rule) : null,
       comparison: !!record.comparison, calculations: record.calculations || [], domain: domain?.kind || null });
     if (domain) pending.push(domain.request);
     pending.push(...record.premises);

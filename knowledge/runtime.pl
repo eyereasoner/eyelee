@@ -1,4 +1,4 @@
-% eyelee expression evaluation, executed by the eyelang reasoner.
+% eyelee expression evaluation, executed by the eyeon reasoner.
 % Grounded register, decimal, and calendar requests cross the domain boundary.
 % Branches and collection bodies are requested only by these clauses.
 :- table ee_append/3.
