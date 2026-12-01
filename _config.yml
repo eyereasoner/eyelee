@@ -1,0 +1,9 @@
+{
+  "title": "eyelee",
+  "baseurl": "/eyelee",
+  "markdown": "kramdown",
+  "kramdown": {
+    "input": "GFM",
+    "auto_ids": true
+  }
+}
