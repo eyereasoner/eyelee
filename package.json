@@ -34,6 +34,6 @@
   },
   "homepage": "https://eyereasoner.github.io/eyelee",
   "dependencies": {
-    "eyeon": "latest"
+    "eyeon": "https://github.com/eyereasoner/eyeon/archive/refs/tags/v0.0.8.tar.gz"
   }
 }

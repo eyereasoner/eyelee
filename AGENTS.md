@@ -26,7 +26,8 @@ assert (`declares as never absent`, `operand is null`, `not declared nullable`,
 - `knowledge/runtime.pl`: expression control flow executed by eyeon.
 - `knowledge/regelrecht/`: reproducibly imported Prolog law versions and grammar.
 - `knowledge/examples/`: native Prolog ruleworks.
-- `package.json`, `package-lock.json`: pinned eyeon npm dependency and package integrity.
+- `package.json`, `package-lock.json`, `.npmrc`: eyeon pinned to the tarball of its
+  `v0.0.8` tag on GitHub, its integrity, and npm's permission to fetch it.
 - `src/reasoner.js`: scoped requests, grounded domain replies, and proof evidence.
 - `src/prolog-compiler.js`, `src/prolog-values.js`: Prolog metadata and values.
 - `src/operations.js`: grounded domain operations and the rules for absent (`null`) and
@@ -58,7 +59,7 @@ assert (`declares as never absent`, `operand is null`, `not declared nullable`,
 ## Commands
 
 Node.js 18 or later is required. The project uses ES modules and depends on the
-eyeon npm package. Install dependencies with `npm ci`; there is no build step.
+eyeon package, installed from GitHub. Install dependencies with `npm ci`; there is no build step.
 
 ```sh
 npm ci

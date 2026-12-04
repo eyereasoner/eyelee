@@ -13,7 +13,7 @@
 > `eyemind --program` prints the compiled program.
 
 eyelee evaluates Dutch-law knowledge written in **Prolog `.pl` files** using the
-[eyeon](https://www.npmjs.com/package/eyeon) npm package as its reasoner. It returns Answer,
+[eyeon](https://github.com/eyereasoner/eyeon) package as its reasoner. It returns Answer,
 Reason and Check, preserving exact decimal amounts, unknown and absent values,
 law versions, references, hooks, and overrides.
 
@@ -24,9 +24,10 @@ these examples do not establish legal validity.
 
 ## Run a question
 
-The eyeon dependency follows npm's `latest` tag. Run `npm update eyeon` to
-fetch its latest release and update the lockfile. `npm ci` installs the version
-already recorded in that lockfile.
+The eyeon dependency is the tarball of its `v0.0.8` tag on GitHub. npm 12
+fetches a dependency from a URL only when the project allows it, which
+`.npmrc` does for the dependencies `package.json` names. `npm ci` installs the
+version recorded in the lockfile.
 
 Node.js 18 or later is required. Install the locked dependencies once; there is
 no build step:
@@ -203,14 +204,14 @@ does not interpret YAML text.
 | `src/prolog-compiler.js` · `src/prolog-values.js` | Rulework import, metadata, and value encoding |
 | `src/engine.js` | Legal versions, articles, inputs, open terms, hooks, and overrides |
 | `src/operations.js` · `src/decimal.js` · `src/values.js` | Grounded domain primitives, exact amounts, and dates |
-| `package.json` · `package-lock.json` | eyeon runtime dependency, pinned version, and package integrity |
+| `package.json` · `package-lock.json` · `.npmrc` | eyeon runtime dependency, pinned version, package integrity, and permission to fetch it from GitHub |
 | `conformance/regelrecht/` | Unchanged upstream corpus, grammar, scenarios, and golden cases |
 | `scripts/import-regelrecht.js` | Reproducible conversion from upstream fixtures |
 | `test/` | Conformance, native-rule, compiler, browser-asset, and website-path tests |
 
 ## License
 
-MIT for eyelee and the eyeon npm dependency; see their license files.
+MIT for eyelee and the eyeon dependency; see their license files.
 The upstream material in `conformance/regelrecht/` and its converted derivatives
 in `knowledge/regelrecht/` retain EUPL-1.2. Their provenance is recorded in each
 knowledge directory's documentation.

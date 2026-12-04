@@ -130,7 +130,7 @@ test('the embedded runtime matches Prolog source and eyeon is installed at the l
   const pkg=JSON.parse(read('package.json'));
   const lock=JSON.parse(read('package-lock.json'));
   const installed=JSON.parse(readFileSync(createRequire(import.meta.url).resolve('eyeon/package.json'),'utf8'));
-  assert.equal(pkg.dependencies.eyeon,'latest');
+  assert.equal(pkg.dependencies.eyeon,'https://github.com/eyereasoner/eyeon/archive/refs/tags/v0.0.8.tar.gz');
   assert.equal(lock.packages[''].dependencies.eyeon,pkg.dependencies.eyeon);
   assert.equal(lock.packages['node_modules/eyeon'].version,installed.version);
   assert.match(lock.packages['node_modules/eyeon'].integrity,/^sha512-/);
