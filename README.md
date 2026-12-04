@@ -4,6 +4,14 @@
 [Playground](https://eyereasoner.github.io/eyelee/playground) ·
 [Semantics](SEMANTICS.md)
 
+> [!NOTE]
+> New development is happening in
+> [eyemind](https://github.com/eyereasoner/eyemind).
+> `eyemind regels.ln` compiles and runs a Logisch Nederlands document,
+> `eyemind program.pl` a Prolog program of its
+> [pure subset](https://eyereasoner.github.io/eyemind/PL-SPEC), and
+> `eyemind --program` prints the compiled program.
+
 eyelee evaluates Dutch-law knowledge written in **Prolog `.pl` files** using the
 [eyeon](https://www.npmjs.com/package/eyeon) npm package as its reasoner. It returns Answer,
 Reason and Check, preserving exact decimal amounts, unknown and absent values,
